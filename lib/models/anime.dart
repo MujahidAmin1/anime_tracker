@@ -1,97 +1,101 @@
 class Anime {
   int malId;
-  String url;
-  Images images;
-  Trailer trailer;
+  String? url;               // nullable
+  Images? images;            // nullable
+  Trailer? trailer;          // nullable
   bool approved;
-  List<Title> titles;
+  List<Title>? titles;
   String title;
   String? titleEnglish;
   String? titleJapanese;
-  List<String> titleSynonyms;
-  String type;
-  String source;
+  List<String>? titleSynonyms;
+  String? type;
+  String? source;
   int? episodes;
-  String status;
+  String? status;
   bool airing;
-  Aired aired;
-  String duration;
-  String rating;
+  Aired? aired;
+  String? duration;
+  String? rating;
   double? score;
   int? scoredBy;
   int? rank;
-  int popularity;
-  int members;
-  int favorites;
-  String synopsis;
-  String background;
+  int? popularity;
+  int? members;
+  int? favorites;
+  String? synopsis;
+  String? background;
   String? season;
   int? year;
-  Broadcast broadcast;
-  List<Producer> producers;
-  List<dynamic> licensors;
-  List<Studio> studios;
-  List<Genre> genres;
-  List<dynamic> explicitGenres;
-  List<Genre> themes;
-  List<Genre> demographics;
+  Broadcast? broadcast;
+  List<Producer>? producers;
+  List<dynamic>? licensors;
+  List<Studio>? studios;
+  List<Genre>? genres;
+  List<dynamic>? explicitGenres;
+  List<Genre>? themes;
+  List<Genre>? demographics;
 
   Anime({
     required this.malId,
-    required this.url,
-    required this.images,
-    required this.trailer,
+    this.url,
+    this.images,
+    this.trailer,
     required this.approved,
-    required this.titles,
+    this.titles,
     required this.title,
     this.titleEnglish,
     this.titleJapanese,
-    required this.titleSynonyms,
-    required this.type,
-    required this.source,
+    this.titleSynonyms,
+    this.type,
+    this.source,
     this.episodes,
-    required this.status,
+    this.status,
     required this.airing,
-    required this.aired,
-    required this.duration,
-    required this.rating,
+    this.aired,
+    this.duration,
+    this.rating,
     this.score,
     this.scoredBy,
     this.rank,
-    required this.popularity,
-    required this.members,
-    required this.favorites,
-    required this.synopsis,
-    required this.background,
+    this.popularity,
+    this.members,
+    this.favorites,
+    this.synopsis,
+    this.background,
     this.season,
     this.year,
-    required this.broadcast,
-    required this.producers,
-    required this.licensors,
-    required this.studios,
-    required this.genres,
-    required this.explicitGenres,
-    required this.themes,
-    required this.demographics,
+    this.broadcast,
+    this.producers,
+    this.licensors,
+    this.studios,
+    this.genres,
+    this.explicitGenres,
+    this.themes,
+    this.demographics,
   });
 
   factory Anime.fromJson(Map<String, dynamic> json) => Anime(
-        malId: json['mal_id'],
+        malId: json['mal_id'] ?? 0,
         url: json['url'],
-        images: Images.fromJson(json['images']),
-        trailer: Trailer.fromJson(json['trailer']),
-        approved: json['approved'],
-        titles: List<Title>.from(json['titles'].map((x) => Title.fromJson(x))),
-        title: json['title'],
+        images: json['images'] != null ? Images.fromJson(json['images']) : null,
+        trailer: json['trailer'] != null ? Trailer.fromJson(json['trailer']) : null,
+        approved: json['approved'] ?? false,
+        titles: json['titles'] != null
+            ? List<Title>.from(json['titles'].map((x) => Title.fromJson(x)))
+            : [],
+        title: json['title'] ?? "No title",
         titleEnglish: json['title_english'],
         titleJapanese: json['title_japanese'],
-        titleSynonyms: List<String>.from(json['title_synonyms']),
+        titleSynonyms: json['title_synonyms'] != null
+            ? List<String>.from(json['title_synonyms'])
+            : [],
         type: json['type'],
         source: json['source'],
         episodes: json['episodes'],
         status: json['status'],
-        airing: json['airing'],
-        aired: Aired.fromJson(json['aired']),
+        airing: json['airing'] ?? false,
+        aired: json['aired'] != null ? Aired.fromJson(json['aired']) : null,
         duration: json['duration'],
         rating: json['rating'],
         score: json['score'] != null ? (json['score'] as num).toDouble() : null,
@@ -104,56 +108,78 @@ class Anime {
         background: json['background'],
         season: json['season'],
         year: json['year'],
-        broadcast: Broadcast.fromJson(json['broadcast']),
-        producers: List<Producer>.from(json['producers'].map((x) => Producer.fromJson(x))),
+        broadcast: json['broadcast'] != null ? Broadcast.fromJson(json['broadcast']) : null,
+        producers: json['producers'] != null
+            ? List<Producer>.from(json['producers'].map((x) => Producer.fromJson(x)))
+            : [],
         licensors: json['licensors'],
-        studios: List<Studio>.from(json['studios'].map((x) => Studio.fromJson(x))),
-        genres: List<Genre>.from(json['genres'].map((x) => Genre.fromJson(x))),
+        studios: json['studios'] != null
+            ? List<Studio>.from(json['studios'].map((x) => Studio.fromJson(x)))
+            : [],
+        genres: json['genres'] != null
+            ? List<Genre>.from(json['genres'].map((x) => Genre.fromJson(x)))
+            : [],
         explicitGenres: json['explicit_genres'],
-        themes: List<Genre>.from(json['themes'].map((x) => Genre.fromJson(x))),
-        demographics: List<Genre>.from(json['demographics'].map((x) => Genre.fromJson(x))),
+        themes: json['themes'] != null
+            ? List<Genre>.from(json['themes'].map((x) => Genre.fromJson(x)))
+            : [],
+        demographics: json['demographics'] != null
+            ? List<Genre>.from(json['demographics'].map((x) => Genre.fromJson(x)))
+            : [],
       );
 
   Map<String, dynamic> toJson() => {
-        'mal_id': malId,
-        'url': url,
-        'images': images.toJson(),
-        'trailer': trailer.toJson(),
-        'approved': approved,
-        'titles': List<dynamic>.from(titles.map((x) => x.toJson())),
-        'title': title,
-        'title_english': titleEnglish,
-        'title_japanese': titleJapanese,
-        'title_synonyms': List<dynamic>.from(titleSynonyms),
-        'type': type,
-        'source': source,
-        'episodes': episodes,
-        'status': status,
-        'airing': airing,
-        'aired': aired.toJson(),
-        'duration': duration,
-        'rating': rating,
-        'score': score,
-        'scored_by': scoredBy,
-        'rank': rank,
-        'popularity': popularity,
-        'members': members,
-        'favorites': favorites,
-        'synopsis': synopsis,
-        'background': background,
-        'season': season,
-        'year': year,
-        'broadcast': broadcast.toJson(),
-        'producers': List<dynamic>.from(producers.map((x) => x.toJson())),
-        'licensors': licensors,
-        'studios': List<dynamic>.from(studios.map((x) => x.toJson())),
-        'genres': List<dynamic>.from(genres.map((x) => x.toJson())),
-        'explicit_genres': explicitGenres,
-        'themes': List<dynamic>.from(themes.map((x) => x.toJson())),
-        'demographics': List<dynamic>.from(demographics.map((x) => x.toJson())),
-      };
+      'mal_id': malId,
+      'url': url,
+      'images': images?.toJson(),
+      'trailer': trailer?.toJson(),
+      'approved': approved,
+      'titles': titles != null
+          ? List<dynamic>.from(titles!.map((x) => x.toJson()))
+          : [],
+      'title': title,
+      'title_english': titleEnglish,
+      'title_japanese': titleJapanese,
+      'title_synonyms': titleSynonyms != null ? List<dynamic>.from(titleSynonyms!) : [],
+      'type': type,
+      'source': source,
+      'episodes': episodes,
+      'status': status,
+      'airing': airing,
+      'aired': aired?.toJson(),
+      'duration': duration,
+      'rating': rating,
+      'score': score,
+      'scored_by': scoredBy,
+      'rank': rank,
+      'popularity': popularity,
+      'members': members,
+      'favorites': favorites,
+      'synopsis': synopsis,
+      'background': background,
+      'season': season,
+      'year': year,
+      'broadcast': broadcast?.toJson(),
+      'producers': producers != null
+          ? List<dynamic>.from(producers!.map((x) => x.toJson()))
+          : [],
+      'licensors': licensors,
+      'studios': studios != null
+          ? List<dynamic>.from(studios!.map((x) => x.toJson()))
+          : [],
+      'genres': genres != null
+          ? List<dynamic>.from(genres!.map((x) => x.toJson()))
+          : [],
+      'explicit_genres': explicitGenres,
+      'themes': themes != null
+          ? List<dynamic>.from(themes!.map((x) => x.toJson()))
+          : [],
+      'demographics': demographics != null
+          ? List<dynamic>.from(demographics!.map((x) => x.toJson()))
+          : [],
+    };
+    
 }
-
 // ---------- Nested Classes (nullable where appropriate) ----------
 
 class Images {
@@ -174,14 +200,14 @@ class Images {
 }
 
 class ImageType {
-  String imageUrl;
-  String smallImageUrl;
-  String largeImageUrl;
+  String? imageUrl;
+  String? smallImageUrl;
+  String? largeImageUrl;
 
   ImageType({
-    required this.imageUrl,
-    required this.smallImageUrl,
-    required this.largeImageUrl,
+    this.imageUrl,
+    this.smallImageUrl,
+    this.largeImageUrl,
   });
 
   factory ImageType.fromJson(Map<String, dynamic> json) => ImageType(
@@ -200,28 +226,28 @@ class ImageType {
 class Trailer {
   String? youtubeId;
   String? url;
-  String embedUrl;
-  TrailerImages images;
+  String? embedUrl;
+  TrailerImages? images;
 
   Trailer({
     this.youtubeId,
     this.url,
-    required this.embedUrl,
-    required this.images,
+    this.embedUrl,
+    this.images,
   });
 
   factory Trailer.fromJson(Map<String, dynamic> json) => Trailer(
         youtubeId: json['youtube_id'],
         url: json['url'],
         embedUrl: json['embed_url'],
-        images: TrailerImages.fromJson(json['images']),
+        images: json['images'] != null ? TrailerImages.fromJson(json['images']) : null,
       );
 
   Map<String, dynamic> toJson() => {
         'youtube_id': youtubeId,
         'url': url,
         'embed_url': embedUrl,
-        'images': images.toJson(),
+        'images': images?.toJson(),
       };
 }
 
@@ -258,10 +284,10 @@ class TrailerImages {
 }
 
 class Title {
-  String type;
-  String title;
+  String? type;
+  String? title;
 
-  Title({required this.type, required this.title});
+  Title({this.type, this.title});
 
   factory Title.fromJson(Map<String, dynamic> json) => Title(
         type: json['type'],
@@ -277,22 +303,22 @@ class Title {
 class Aired {
   DateTime? from;
   DateTime? to;
-  AiredProp prop;
-  String string;
+  AiredProp? prop;
+  String? string;
 
-  Aired({this.from, this.to, required this.prop, required this.string});
+  Aired({this.from, this.to, this.prop, this.string});
 
   factory Aired.fromJson(Map<String, dynamic> json) => Aired(
         from: json['from'] != null ? DateTime.parse(json['from']) : null,
         to: json['to'] != null ? DateTime.parse(json['to']) : null,
-        prop: AiredProp.fromJson(json['prop']),
+        prop: json['prop'] != null ? AiredProp.fromJson(json['prop']) : null,
         string: json['string'],
       );
 
   Map<String, dynamic> toJson() => {
         'from': from?.toIso8601String(),
         'to': to?.toIso8601String(),
-        'prop': prop.toJson(),
+        'prop': prop?.toJson(),
         'string': string,
       };
 }
@@ -338,9 +364,9 @@ class Broadcast {
   String? day;
   String? time;
   String? timezone;
-  String string;
+  String? string;
 
-  Broadcast({this.day, this.time, this.timezone, required this.string});
+  Broadcast({this.day, this.time, this.timezone, this.string});
 
   factory Broadcast.fromJson(Map<String, dynamic> json) => Broadcast(
         day: json['day'],
@@ -358,12 +384,12 @@ class Broadcast {
 }
 
 class Producer {
-  int malId;
-  String type;
-  String name;
-  String url;
+  int? malId;
+  String? type;
+  String? name;
+  String? url;
 
-  Producer({required this.malId, required this.type, required this.name, required this.url});
+  Producer({this.malId, this.type, this.name, this.url});
 
   factory Producer.fromJson(Map<String, dynamic> json) => Producer(
         malId: json['mal_id'],
@@ -381,12 +407,12 @@ class Producer {
 }
 
 class Studio {
-  int malId;
-  String type;
-  String name;
-  String url;
+  int? malId;
+  String? type;
+  String? name;
+  String? url;
 
-  Studio({required this.malId, required this.type, required this.name, required this.url});
+  Studio({this.malId, this.type, this.name, this.url});
 
   factory Studio.fromJson(Map<String, dynamic> json) => Studio(
         malId: json['mal_id'],
@@ -404,12 +430,12 @@ class Studio {
 }
 
 class Genre {
-  int malId;
-  String type;
-  String name;
-  String url;
+  int? malId;
+  String? type;
+  String? name;
+  String? url;
 
-  Genre({required this.malId, required this.type, required this.name, required this.url});
+  Genre({this.malId, this.type, this.name, this.url});
 
   factory Genre.fromJson(Map<String, dynamic> json) => Genre(
         malId: json['mal_id'],
