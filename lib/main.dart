@@ -1,4 +1,5 @@
-import 'package:anime_tracker/features/ongoing_seasons/ongoing_view.dart';
+import 'package:anime_tracker/features/btm_navbar/btm_navbar.dart';
+import 'package:anime_tracker/features/ongoing_seasons/view/ongoing_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(),
+      home: const BtmNavbar(),
     );
   }
 }

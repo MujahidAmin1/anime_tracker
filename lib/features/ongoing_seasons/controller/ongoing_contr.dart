@@ -1,16 +1,18 @@
 import 'package:anime_tracker/features/ongoing_seasons/service/ongoing_service_api.dart';
+import 'package:anime_tracker/features/upcoming/service/upcoming_service.dart';
 import 'package:anime_tracker/models/anime.dart';
+import 'package:anime_tracker/models/anime_response.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// State class that holds the paginated anime list and pagination metadata.
-class OngoingAnimeState {
+/// Generic state class that holds a paginated anime list.
+class AnimePaginationState {
   final List<Anime> animeList;
   final int currentPage;
   final bool hasNextPage;
   final bool isLoading;
   final String? error;
 
-  const OngoingAnimeState({
+  const AnimePaginationState({
     this.animeList = const [],
     this.currentPage = 0,
     this.hasNextPage = true,
@@ -18,14 +20,14 @@ class OngoingAnimeState {
     this.error,
   });
 
-  OngoingAnimeState copyWith({
+  AnimePaginationState copyWith({
     List<Anime>? animeList,
     int? currentPage,
     bool? hasNextPage,
     bool? isLoading,
     String? error,
   }) {
-    return OngoingAnimeState(
+    return AnimePaginationState(
       animeList: animeList ?? this.animeList,
       currentPage: currentPage ?? this.currentPage,
       hasNextPage: hasNextPage ?? this.hasNextPage,
@@ -35,25 +37,25 @@ class OngoingAnimeState {
   }
 }
 
-/// Notifier that manages fetching paginated ongoing anime.
-class OngoingAnimeNotifier extends Notifier<OngoingAnimeState> {
+
+abstract class AnimePaginationNotifier extends Notifier<AnimePaginationState> {
   @override
-  OngoingAnimeState build() {
-    // Fetch the first page after initialization
+  AnimePaginationState build() {
     Future.microtask(() => fetchNextPage());
-    return const OngoingAnimeState();
+    return const AnimePaginationState();
   }
 
+
+  Future<AnimeResponse> fetchApi(int page);
+
   Future<void> fetchNextPage() async {
-    // Don't fetch if already loading or no more pages
     if (state.isLoading || !state.hasNextPage) return;
 
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      final api = ref.read(ongoingListProvider);
       final nextPage = state.currentPage + 1;
-      final response = await api.fetchOngoingAnime(page: nextPage);
+      final response = await fetchApi(nextPage);
 
       state = state.copyWith(
         animeList: [...state.animeList, ...response.data],
@@ -70,8 +72,30 @@ class OngoingAnimeNotifier extends Notifier<OngoingAnimeState> {
   }
 }
 
-/// Provider for the paginated ongoing anime state.
+
+class OngoingAnimeNotifier extends AnimePaginationNotifier {
+  @override
+  Future<AnimeResponse> fetchApi(int page) {
+    final api = ref.read(ongoingListProvider);
+    return api.fetchOngoingAnime(page: page);
+  }
+}
+
 final ongoingAnimeProvider =
-    NotifierProvider.autoDispose<OngoingAnimeNotifier, OngoingAnimeState>(
+    NotifierProvider.autoDispose<OngoingAnimeNotifier, AnimePaginationState>(
   OngoingAnimeNotifier.new,
+);
+
+
+class UpcomingAnimeNotifier extends AnimePaginationNotifier {
+  @override
+  Future<AnimeResponse> fetchApi(int page) {
+    final api = ref.read(upcomingListProvider);
+    return api.fetchUpcomingAnime(page: page);
+  }
+}
+
+final upcomingAnimeProvider =
+    NotifierProvider.autoDispose<UpcomingAnimeNotifier, AnimePaginationState>(
+  UpcomingAnimeNotifier.new,
 );
