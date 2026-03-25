@@ -1,0 +1,7 @@
+Search
+{
+    GET /anime?q=naruto
+    GET /manga?q=berserk
+    GET /characters?q=luffy
+    GET /people?q=hana
+}

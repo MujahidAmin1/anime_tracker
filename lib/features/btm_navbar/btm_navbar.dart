@@ -1,4 +1,5 @@
 import 'package:anime_tracker/features/ongoing_seasons/view/ongoing_view.dart';
+import 'package:anime_tracker/features/search/view.dart';
 import 'package:anime_tracker/features/upcoming/view/upcoming_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,9 +14,9 @@ class BtmNavbar extends ConsumerWidget {
     List<Widget> screens = [
      OngoingAnimeView(),
      UpcomingAnimeView(),
+     SearchScreen()
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Anime Tracker')),
       body: IndexedStack(
         index: currentScreen,
         children: screens,
@@ -25,20 +26,20 @@ class BtmNavbar extends ConsumerWidget {
         onDestinationSelected: (value) {
           navigateTo(ref, value);
         },
-        destinations: [
-           const NavigationDestination(
-            selectedIcon: Icon(Icons.run_circle_outlined),
-            icon: Icon(Icons.run_circle),
+        destinations: const [
+           NavigationDestination(
+            selectedIcon: Icon(Icons.play_circle),
+            icon: Icon(Icons.play_circle_outline),
             label: 'Ongoing',
           ),
-           const NavigationDestination(
-            selectedIcon: Icon(Icons.policy_outlined),
-            icon: Icon(Icons.phone_forwarded),
+           NavigationDestination(
+            selectedIcon: Icon(Icons.calendar_month),
+            icon: Icon(Icons.calendar_month_outlined),
             label: 'Upcoming',
           ),
-          const NavigationDestination(
-            selectedIcon: Icon(Icons.search_outlined),
-            icon: Icon(Icons.search),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.search),
+            icon: Icon(Icons.search_outlined),
             label: 'Search',
           ),
         ]
@@ -57,4 +58,3 @@ void navigateTo(WidgetRef ref, int screen) {
     ref.read(currentScreenProvider.notifier).state = screen;
   }
 }
-
