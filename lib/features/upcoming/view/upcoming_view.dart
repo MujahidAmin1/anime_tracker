@@ -46,7 +46,7 @@ class _UpcomingAnimeViewState extends ConsumerState<UpcomingAnimeView> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Midnight Gallery',
+          'Anime Tracker',
           style: kTextStyle(fontSize: 20, isBold: true, fontColor: AppColors.primary),
         ),
       ),
@@ -65,53 +65,58 @@ class _UpcomingAnimeViewState extends ConsumerState<UpcomingAnimeView> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    return ListView.builder(
-      controller: _scrollController,
-      itemCount: 1 + state.animeList.length + (state.hasNextPage ? 1 : 0),
-      itemBuilder: (context, index) {
-        // Section header
-        if (index == 0) {
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'COMING SOON',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Upcoming',
-                  style: kTextStyle(fontSize: 28, isBold: true),
-                ),
-              ],
-            ),
-          );
-        }
-
-        final itemIndex = index - 1;
-
-        if (itemIndex == state.animeList.length) {
-          return const Padding(
-            padding: EdgeInsets.all(16.0),
-            child: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        final anime = state.animeList[itemIndex];
-        return GestureDetector(
-          onTap: () {
-            context.push(AnimeDetailScreen(anime: anime));
-          },
-          child: AnimeViewWidget(anime: anime),
-        );
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(upcomingAnimeProvider);
       },
+      child: ListView.builder(
+        controller: _scrollController,
+        itemCount: 1 + state.animeList.length + (state.hasNextPage ? 1 : 0),
+        itemBuilder: (context, index) {
+          // Section header
+          if (index == 0) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'COMING SOON',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Upcoming',
+                    style: kTextStyle(fontSize: 28, isBold: true),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final itemIndex = index - 1;
+
+          if (itemIndex == state.animeList.length) {
+            return const Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final anime = state.animeList[itemIndex];
+          return GestureDetector(
+            onTap: () {
+              context.push(AnimeDetailScreen(anime: anime));
+            },
+            child: AnimeViewWidget(anime: anime, isOngoing: false),
+          );
+        },
+      ),
     );
   }
 }
